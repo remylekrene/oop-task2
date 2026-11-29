@@ -1,0 +1,20 @@
+package poker.bots;
+
+import poker.engine.Action;
+import poker.engine.ActionType;
+import poker.engine.PlayerView;
+import poker.engine.Strategy;
+
+public class PassiveBot implements Strategy {
+
+    @Override
+    public Action decide(PlayerView view) {
+        if (view.can(ActionType.CHECK)) {
+            return Action.check();
+        }
+        if (view.can(ActionType.CALL)) {
+            return Action.call();
+        }
+        return Action.allIn();
+    }
+}
