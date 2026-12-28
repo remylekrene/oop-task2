@@ -98,4 +98,19 @@ class HandEvaluatorTest {
         assertThrows(IllegalArgumentException.class, () -> eval("Ac Ad Kc Kd"));
         assertThrows(IllegalArgumentException.class, () -> eval("Ac Ad Kc Kd Qc Qd 2s 3s"));
     }
+
+    @Test
+    void quadsDecidedByKicker() {
+        HandValue kingKicker = eval("As Ac Ad Ah Ks");
+        HandValue queenKicker = eval("As Ac Ad Ah Qs");
+        assertEquals(HandCategory.FOUR_OF_A_KIND, kingKicker.category());
+        assertTrue(kingKicker.compareTo(queenKicker) > 0);
+    }
+
+    @Test
+    void bestFiveOfSix() {
+        HandValue v = eval("2h 5h 7h 9h Jh Kc");
+        assertEquals(HandCategory.FLUSH, v.category());
+        assertEquals(5, v.cards().size());
+    }
 }
