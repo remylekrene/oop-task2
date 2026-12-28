@@ -45,4 +45,9 @@ public class RandomBot implements Strategy {
         }
         return Action.raiseTo(to);
     }
+
+    @Override
+    public String title() {
+        return "random";
+    }
 }

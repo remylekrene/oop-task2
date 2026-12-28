@@ -17,4 +17,9 @@ public class PassiveBot implements Strategy {
         }
         return Action.allIn();
     }
+
+    @Override
+    public String title() {
+        return "passive";
+    }
 }
