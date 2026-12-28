@@ -2,3 +2,6 @@ target/
 .idea/
 *.iml
 out/
+poker-save.json
+tournament-report.json
+tournament-report.txt
