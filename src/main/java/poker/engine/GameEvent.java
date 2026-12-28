@@ -37,4 +37,7 @@ public sealed interface GameEvent {
 
     record PlayerEliminated(String player) implements GameEvent {
     }
+
+    record Rebuy(String player, int amount) implements GameEvent {
+    }
 }

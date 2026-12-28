@@ -22,6 +22,8 @@ public class PokerGame {
     private final EventBus<GameEvent> events = new EventBus<>();
     private final List<HandResult> results = new ArrayList<>();
     private final Set<Player> eliminated = new HashSet<>();
+    private final Map<String, Integer> rebuys = new LinkedHashMap<>();
+    private int rebuyStack;
 
     private int button = -1;
     private int handNumber;
@@ -60,6 +62,7 @@ public class PokerGame {
         if (currentHand != null && !currentHand.isFinished()) {
             throw new IllegalStateException("Предыдущая раздача ещё не закончена");
         }
+        doRebuys();
         checkEliminations();
         if (isOver()) {
             throw new IllegalStateException("Игра окончена");
@@ -105,7 +108,38 @@ public class PokerGame {
         return played;
     }
 
+    public void setRebuyStack(int stack) {
+        if (stack < 0) {
+            throw new IllegalArgumentException("Отрицательная докупка");
+        }
+        this.rebuyStack = stack;
+    }
+
+    public int getRebuyStack() {
+        return rebuyStack;
+    }
+
+    public Map<String, Integer> getRebuys() {
+        return Map.copyOf(rebuys);
+    }
+
+    private void doRebuys() {
+        if (rebuyStack == 0) {
+            return;
+        }
+        for (Player p : seats) {
+            if (p.getChips() == 0) {
+                p.addChips(rebuyStack);
+                rebuys.merge(p.getName(), 1, Integer::sum);
+                events.publish(new GameEvent.Rebuy(p.getName(), rebuyStack));
+            }
+        }
+    }
+
     private void checkEliminations() {
+        if (rebuyStack > 0) {
+            return;
+        }
         for (Player p : seats) {
             if (p.getChips() == 0 && eliminated.add(p)) {
                 events.publish(new GameEvent.PlayerEliminated(p.getName()));
@@ -114,6 +148,9 @@ public class PokerGame {
     }
 
     public boolean isOver() {
+        if (rebuyStack > 0) {
+            return false;
+        }
         return seats.stream().filter(p -> p.getChips() > 0).count() < 2;
     }
 

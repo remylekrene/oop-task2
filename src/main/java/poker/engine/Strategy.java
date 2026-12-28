@@ -8,4 +8,8 @@ public interface Strategy {
     default String title() {
         return getClass().getSimpleName();
     }
+
+    default boolean isBot() {
+        return true;
+    }
 }
