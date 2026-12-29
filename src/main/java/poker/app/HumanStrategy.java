@@ -2,6 +2,7 @@ package poker.app;
 
 import java.io.PrintStream;
 import java.util.Scanner;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import poker.cards.Card;
@@ -12,12 +13,21 @@ import poker.engine.Strategy;
 
 public class HumanStrategy implements Strategy {
 
+    public static class QuitException extends RuntimeException {
+
+        public QuitException() {
+            super("Игрок вышел из игры");
+        }
+    }
+
     private final Scanner in;
     private final PrintStream out;
+    private final Consumer<String> onSave;
 
-    public HumanStrategy(Scanner in, PrintStream out) {
+    public HumanStrategy(Scanner in, PrintStream out, Consumer<String> onSave) {
         this.in = in;
         this.out = out;
+        this.onSave = onSave;
     }
 
     @Override
@@ -45,14 +55,25 @@ public class HumanStrategy implements Strategy {
         if (v.can(ActionType.ALL_IN)) {
             hint.append(" a - ва-банк;");
         }
+        hint.append(" s файл - сохранить; q - выйти");
         while (true) {
             out.println(hint);
             out.print("> ");
             if (!in.hasNextLine()) {
-                return v.can(ActionType.CHECK) ? Action.check() : Action.fold();
+                throw new QuitException();
             }
-            String line = in.nextLine().trim().toLowerCase();
-            Action a = parse(line);
+            String line = in.nextLine().trim();
+            if (line.equalsIgnoreCase("q")) {
+                throw new QuitException();
+            }
+            if (line.toLowerCase().startsWith("s")) {
+                String file = line.length() > 1 ? line.substring(1).trim() : "";
+                if (onSave != null) {
+                    onSave.accept(file.isEmpty() ? "poker-save.json" : file);
+                }
+                continue;
+            }
+            Action a = parse(line.toLowerCase());
             if (a == null) {
                 out.println("Не понял команду");
             } else if (!v.can(a.type())) {
@@ -86,6 +107,11 @@ public class HumanStrategy implements Strategy {
 
     @Override
     public String title() {
-        return "Человек";
+        return "human";
+    }
+
+    @Override
+    public boolean isBot() {
+        return false;
     }
 }

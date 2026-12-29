@@ -56,6 +56,7 @@ public class ConsolePrinter implements Consumer<GameEvent> {
             }
             case GameEvent.HandFinished e -> out.println("Итог: " + stacks(e.stacks()));
             case GameEvent.PlayerEliminated e -> out.println("*** " + e.player() + " выбывает из игры ***");
+            case GameEvent.Rebuy e -> out.println("*** " + e.player() + " докупает " + e.amount() + " фишек ***");
         }
     }
 
