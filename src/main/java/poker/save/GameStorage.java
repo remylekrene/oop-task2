@@ -21,13 +21,16 @@ import poker.engine.Player;
 import poker.engine.PokerGame;
 import poker.engine.Strategy;
 
+/** сохранение и загрузка партии в json */
 public class GameStorage {
 
     private final ObjectMapper mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 
+    /** результат загрузки игры */
     public record LoadedGame(PokerGame game, GameRecorder recorder, TableConfig config) {
     }
 
+    /** собрать объект сохранения из текущей игры */
     public SavedGame snapshot(TableConfig config, PokerGame game, GameRecorder recorder) {
         Hand h = game.getCurrentHand();
         List<String> board = h == null ? List.of() : h.getBoard().stream().map(Card::toString).toList();
@@ -36,6 +39,7 @@ public class GameStorage {
                 game.getHandNumber(), game.stacks(), board, pot);
     }
 
+    /** в json строку */
     public String toJson(SavedGame saved) {
         try {
             return mapper.writeValueAsString(saved);
@@ -44,6 +48,7 @@ public class GameStorage {
         }
     }
 
+    /** из json строки */
     public SavedGame fromJson(String json) throws SaveFormatException {
         SavedGame saved;
         try {
@@ -61,6 +66,7 @@ public class GameStorage {
         return saved;
     }
 
+    /** записать в файл */
     public void save(SavedGame saved, Path file) throws IOException {
         Path parent = file.toAbsolutePath().getParent();
         if (parent != null) {
@@ -69,10 +75,12 @@ public class GameStorage {
         Files.writeString(file, toJson(saved), StandardCharsets.UTF_8);
     }
 
+    /** прочитать из файла */
     public SavedGame read(Path file) throws IOException, SaveFormatException {
         return fromJson(Files.readString(file, StandardCharsets.UTF_8));
     }
 
+    /** загружает игру прогоняя ходы заново */
     @SafeVarargs
     public final LoadedGame restore(SavedGame saved, Strategy human, Consumer<GameEvent>... listeners)
             throws SaveFormatException {

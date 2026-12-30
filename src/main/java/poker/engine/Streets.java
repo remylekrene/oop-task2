@@ -1,5 +1,6 @@
 package poker.engine;
 
+/** улицы - префлоп флоп терн ривер вскрытие */
 public final class Streets {
 
     private Streets() {

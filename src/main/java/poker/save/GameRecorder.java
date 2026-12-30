@@ -7,6 +7,7 @@ import java.util.function.Consumer;
 import poker.engine.ActionType;
 import poker.engine.GameEvent;
 
+/** слушает события игры и пишет ходы в список */
 public class GameRecorder implements Consumer<GameEvent> {
 
     private final List<ActionRecord> actions = new ArrayList<>();
@@ -24,6 +25,7 @@ public class GameRecorder implements Consumer<GameEvent> {
         }
     }
 
+    /** все записанные ходы */
     public List<ActionRecord> getActions() {
         return List.copyOf(actions);
     }

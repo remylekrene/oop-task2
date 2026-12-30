@@ -1,5 +1,6 @@
 package poker.eval;
 
+/** комбинации от старшей карты до стрит флеша */
 public enum HandCategory {
     HIGH_CARD("Старшая карта"),
     ONE_PAIR("Пара"),
@@ -17,6 +18,7 @@ public enum HandCategory {
         this.title = title;
     }
 
+    /** название по русски */
     public String getTitle() {
         return title;
     }

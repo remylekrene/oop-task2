@@ -7,6 +7,7 @@ import poker.engine.ActionType;
 import poker.engine.PlayerView;
 import poker.engine.Strategy;
 
+/** бот с порогами на вход рейз и блеф */
 public class ThresholdBot implements Strategy {
 
     private final String title;
@@ -15,6 +16,7 @@ public class ThresholdBot implements Strategy {
     private final double bluffChance;
     private final Random random;
 
+    /** создать бота с порогами от 0 до 1 */
     public ThresholdBot(String title, double enterThreshold, double raiseThreshold, double bluffChance, Random random) {
         if (enterThreshold < 0 || enterThreshold > 1 || raiseThreshold < 0 || raiseThreshold > 1
                 || bluffChance < 0 || bluffChance > 1) {
@@ -64,10 +66,12 @@ public class ThresholdBot implements Strategy {
         return title;
     }
 
+    /** порог входа */
     public double getEnterThreshold() {
         return enterThreshold;
     }
 
+    /** порог рейза */
     public double getRaiseThreshold() {
         return raiseThreshold;
     }

@@ -5,6 +5,7 @@ import poker.engine.ActionType;
 import poker.engine.PlayerView;
 import poker.engine.Strategy;
 
+/** бот который только чекает или коллит */
 public class PassiveBot implements Strategy {
 
     @Override

@@ -61,10 +61,10 @@ public class Main {
 
     private static void bots(long seed, int hands) {
         config = new TableConfig(seed, 5, 10, 0, List.of(
-                new SeatConfig("Боб", 1000, "tight"),
-                new SeatConfig("Алиса", 1000, "normal"),
-                new SeatConfig("Ева", 1000, "loose"),
-                new SeatConfig("Дэн", 1000, "maniac")));
+                new SeatConfig("Бот1", 1000, "tight"),
+                new SeatConfig("Бот2", 1000, "normal"),
+                new SeatConfig("Бот3", 1000, "loose"),
+                new SeatConfig("Бот4", 1000, "maniac")));
         game = config.createGame(null);
         game.events().subscribe(new ConsolePrinter(System.out, null));
         System.out.println("Техасский холдем, зерно " + seed + ", блайнды 5/10");
@@ -76,9 +76,9 @@ public class Main {
     private static void human(long seed) {
         config = new TableConfig(seed, 5, 10, 0, List.of(
                 new SeatConfig("Вы", 1000, SeatConfig.HUMAN),
-                new SeatConfig("Боб", 1000, "normal"),
-                new SeatConfig("Алиса", 1000, "tight"),
-                new SeatConfig("Ева", 1000, "loose")));
+                new SeatConfig("Бот1", 1000, "normal"),
+                new SeatConfig("Бот2", 1000, "tight"),
+                new SeatConfig("Бот3", 1000, "loose")));
         game = config.createGame(newHuman());
         recorder = new GameRecorder();
         game.events().subscribe(recorder);

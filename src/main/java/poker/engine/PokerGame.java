@@ -11,6 +11,7 @@ import java.util.Set;
 import poker.cards.Deck;
 import poker.util.EventBus;
 
+/** покерный стол на много раздач */
 public class PokerGame {
 
     private final long seed;
@@ -29,6 +30,7 @@ public class PokerGame {
     private int handNumber;
     private Hand currentHand;
 
+    /** создать игру с seed и блайндами */
     public PokerGame(long seed, int smallBlind, int bigBlind) {
         if (smallBlind <= 0 || bigBlind < smallBlind) {
             throw new IllegalArgumentException("Неправильные блайнды");
@@ -45,6 +47,7 @@ public class PokerGame {
         });
     }
 
+    /** добавить игрока */
     public Player addPlayer(String name, int chips, Strategy strategy) {
         if (handNumber > 0) {
             throw new IllegalStateException("Игра уже идёт");
@@ -58,6 +61,7 @@ public class PokerGame {
         return p;
     }
 
+    /** начать следующую раздачу */
     public Hand startHand() {
         if (currentHand != null && !currentHand.isFinished()) {
             throw new IllegalStateException("Предыдущая раздача ещё не закончена");
@@ -89,6 +93,7 @@ public class PokerGame {
         return currentHand;
     }
 
+    /** доиграть одну раздачу до конца */
     public HandResult playHand() {
         Hand hand = startHand();
         while (!hand.isFinished()) {
@@ -100,6 +105,7 @@ public class PokerGame {
         return hand.getResult();
     }
 
+    /** сыграть maxHands раздач */
     public List<HandResult> play(int maxHands) {
         List<HandResult> played = new ArrayList<>();
         while (!isOver() && played.size() < maxHands) {
@@ -108,6 +114,7 @@ public class PokerGame {
         return played;
     }
 
+    /** включить докупку при 0 фишек */
     public void setRebuyStack(int stack) {
         if (stack < 0) {
             throw new IllegalArgumentException("Отрицательная докупка");
@@ -115,10 +122,12 @@ public class PokerGame {
         this.rebuyStack = stack;
     }
 
+    /** размер докупки */
     public int getRebuyStack() {
         return rebuyStack;
     }
 
+    /** сколько раз кто докупался */
     public Map<String, Integer> getRebuys() {
         return Map.copyOf(rebuys);
     }
@@ -147,6 +156,7 @@ public class PokerGame {
         }
     }
 
+    /** кончилась ли игра */
     public boolean isOver() {
         if (rebuyStack > 0) {
             return false;
@@ -154,46 +164,57 @@ public class PokerGame {
         return seats.stream().filter(p -> p.getChips() > 0).count() < 2;
     }
 
+    /** шина событий */
     public EventBus<GameEvent> events() {
         return events;
     }
 
+    /** найти игрока по имени */
     public Player findPlayer(String name) {
         return seats.stream().filter(p -> p.getName().equals(name)).findFirst().orElse(null);
     }
 
+    /** стратегия игрока */
     public Strategy strategyOf(Player player) {
         return strategies.get(player);
     }
 
+    /** все игроки */
     public List<Player> getPlayers() {
         return List.copyOf(seats);
     }
 
+    /** текущая раздача */
     public Hand getCurrentHand() {
         return currentHand;
     }
 
+    /** итоги сыгранных раздач */
     public List<HandResult> getResults() {
         return List.copyOf(results);
     }
 
+    /** номер раздачи */
     public int getHandNumber() {
         return handNumber;
     }
 
+    /** seed игры */
     public long getSeed() {
         return seed;
     }
 
+    /** малый блайнд */
     public int getSmallBlind() {
         return smallBlind;
     }
 
+    /** большой блайнд */
     public int getBigBlind() {
         return bigBlind;
     }
 
+    /** стеки игроков */
     public Map<String, Integer> stacks() {
         Map<String, Integer> map = new LinkedHashMap<>();
         for (Player p : seats) {

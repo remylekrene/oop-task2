@@ -1,5 +1,6 @@
 package poker.engine;
 
+/** типы ходов */
 public enum ActionType {
 
     FOLD("сброс"),
@@ -18,6 +19,7 @@ public enum ActionType {
         this.title = title;
     }
 
+    /** название хода */
     public String getTitle() {
         return title;
     }

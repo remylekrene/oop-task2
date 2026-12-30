@@ -7,10 +7,12 @@ import poker.engine.ActionType;
 import poker.engine.PlayerView;
 import poker.engine.Strategy;
 
+/** бот со случайными ходами */
 public class RandomBot implements Strategy {
 
     private final Random random;
 
+    /** бот со своим random */
     public RandomBot(Random random) {
         this.random = random;
     }

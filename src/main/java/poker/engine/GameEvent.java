@@ -6,6 +6,7 @@ import java.util.Map;
 import poker.cards.Card;
 import poker.eval.HandValue;
 
+/** события которые летят из движка */
 public sealed interface GameEvent {
 
     record HandStarted(int handNumber, String button, Map<String, Integer> stacks) implements GameEvent {

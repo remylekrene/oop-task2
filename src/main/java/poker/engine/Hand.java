@@ -17,6 +17,7 @@ import poker.eval.HandEvaluator;
 import poker.eval.HandValue;
 import poker.util.EventBus;
 
+/** одна раздача */
 public class Hand {
 
     private final int number;
@@ -44,6 +45,7 @@ public class Hand {
     private int finalPot;
     private final Map<String, Integer> winnings = new LinkedHashMap<>();
 
+    /** создать раздачу */
     public Hand(int number, List<Player> players, int button, int smallBlind, int bigBlind,
                 Deck deck, EventBus<GameEvent> bus) {
         if (players.size() < 2 || players.size() > 10) {
@@ -73,6 +75,7 @@ public class Hand {
         this.bus = bus != null ? bus : new EventBus<>();
     }
 
+    /** начать раздачу */
     public void start() {
         if (started) {
             throw new IllegalStateException("Раздача уже начата");
@@ -90,6 +93,7 @@ public class Hand {
         }
     }
 
+    /** сделать ход */
     public void act(Player player, Action action) {
         if (!started || finished) {
             throw new IllegalActionException("Раздача не идёт");
@@ -146,8 +150,7 @@ public class Hand {
         int to = p.getBet() + p.getChips();
         if (to > currentBet) {
             if (!canRaise(p)) {
-                throw new IllegalActionException("Повышать уже нельзя (неполное повышение не открывает торговлю), "
-                        + "можно только уравнять или сбросить");
+                throw new IllegalActionException("Можно только уравнять или сбросить");
             }
             doRaise(p, to);
         } else {
@@ -369,10 +372,12 @@ public class Hand {
         bus.publish(e);
     }
 
+    /** чья сейчас очередь */
     public Player currentPlayer() {
         return current < 0 ? null : players.get(current);
     }
 
+    /** какие ходы сейчас можно сделать */
     public Set<ActionType> legalActions() {
         Player p = currentPlayer();
         if (p == null) {
@@ -391,6 +396,7 @@ public class Hand {
         return result;
     }
 
+    /** данные стола для текущего игрока */
     public PlayerView viewForCurrent() {
         Player p = currentPlayer();
         if (p == null) {
@@ -401,26 +407,32 @@ public class Hand {
                 bigBlind, playersInHand(), legalActions());
     }
 
+    /** минимальный рейз */
     public int minRaiseTo() {
         return currentBet + lastRaiseSize;
     }
 
+    /** текущая ставка на улице */
     public int getCurrentBet() {
         return currentBet;
     }
 
+    /** сколько в банке */
     public int pot() {
         return finished ? finalPot : players.stream().mapToInt(Player::getTotalBet).sum();
     }
 
+    /** сколько игроков еще в игре */
     public int playersInHand() {
         return (int) players.stream().filter(p -> !p.isFolded()).count();
     }
 
+    /** список банков */
     public List<Pot> pots() {
         return PotCalculator.calculate(players);
     }
 
+    /** результат раздачи */
     public HandResult getResult() {
         if (!finished) {
             throw new IllegalStateException("Раздача ещё идёт");
@@ -428,30 +440,37 @@ public class Hand {
         return new HandResult(number, finalPot, wentToShowdown, winnings);
     }
 
+    /** закончилась ли раздача */
     public boolean isFinished() {
         return finished;
     }
 
+    /** номер раздачи */
     public int getNumber() {
         return number;
     }
 
+    /** какая сейчас улица */
     public String getStreetName() {
         return state == null ? "-" : state.name();
     }
 
+    /** карты на столе */
     public List<Card> getBoard() {
         return List.copyOf(board);
     }
 
+    /** игроки */
     public List<Player> getPlayers() {
         return players;
     }
 
+    /** игрок на баттоне */
     public Player getButtonPlayer() {
         return players.get(button);
     }
 
+    /** все события раздачи */
     public List<GameEvent> getEvents() {
         return List.copyOf(log);
     }

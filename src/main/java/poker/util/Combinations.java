@@ -3,11 +3,13 @@ package poker.util;
 import java.util.ArrayList;
 import java.util.List;
 
+/** перебор сочетаний */
 public final class Combinations {
 
     private Combinations() {
     }
 
+    /** все сочетания по k штук из списка */
     public static <T> List<List<T>> choose(List<? extends T> items, int k) {
         if (k < 0 || k > items.size()) {
             throw new IllegalArgumentException("Нельзя выбрать " + k + " из " + items.size());

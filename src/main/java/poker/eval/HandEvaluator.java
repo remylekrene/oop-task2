@@ -10,11 +10,13 @@ import poker.cards.Card;
 import poker.cards.Rank;
 import poker.util.Combinations;
 
+/** ищет лучшую комбинацию */
 public final class HandEvaluator {
 
     private HandEvaluator() {
     }
 
+    /** лучшая пятерка из 5-7 карт */
     public static HandValue best(List<Card> cards) {
         if (cards.size() < 5 || cards.size() > 7) {
             throw new IllegalArgumentException("Нужно от 5 до 7 карт, а дано " + cards.size());
@@ -25,6 +27,7 @@ public final class HandEvaluator {
                 .orElseThrow();
     }
 
+    /** оценить 5 карт */
     public static HandValue evaluate5(List<Card> five) {
         if (five.size() != 5) {
             throw new IllegalArgumentException("Нужно ровно 5 карт");

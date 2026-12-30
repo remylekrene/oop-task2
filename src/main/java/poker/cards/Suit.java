@@ -1,5 +1,6 @@
 package poker.cards;
 
+/** масть */
 public enum Suit {
     CLUBS('c', "♣"),
     DIAMONDS('d', "♦"),
@@ -14,14 +15,17 @@ public enum Suit {
         this.symbol = symbol;
     }
 
+    /** буква масти c d h s */
     public char getLetter() {
         return letter;
     }
 
+    /** символ масти */
     public String getSymbol() {
         return symbol;
     }
 
+    /** масть по букве */
     public static Suit fromLetter(char c) {
         char lower = Character.toLowerCase(c);
         for (Suit s : values()) {

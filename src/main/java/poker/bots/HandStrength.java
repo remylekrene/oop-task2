@@ -9,6 +9,7 @@ import poker.eval.HandCategory;
 import poker.eval.HandEvaluator;
 import poker.eval.HandValue;
 
+/** примерная сила руки от 0 до 1 */
 public final class HandStrength {
 
     private static final double[] BASE = {0.10, 0.40, 0.60, 0.72, 0.80, 0.85, 0.92, 0.97, 1.00};
@@ -16,6 +17,7 @@ public final class HandStrength {
     private HandStrength() {
     }
 
+    /** оценить руку с учетом стола */
     public static double estimate(List<Card> hole, List<Card> board) {
         if (board.isEmpty()) {
             return preflop(hole.get(0), hole.get(1));
@@ -23,6 +25,7 @@ public final class HandStrength {
         return postflop(hole, board);
     }
 
+    /** префлоп по формуле чена */
     public static double preflop(Card a, Card b) {
         Rank high = a.rank().compareTo(b.rank()) >= 0 ? a.rank() : b.rank();
         Rank low = high == a.rank() ? b.rank() : a.rank();

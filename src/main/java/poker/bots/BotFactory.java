@@ -5,6 +5,7 @@ import java.util.Random;
 
 import poker.engine.Strategy;
 
+/** делает ботов по названию */
 public final class BotFactory {
 
     public static final List<String> TYPES = List.of("passive", "random", "tight", "normal", "loose", "maniac");
@@ -12,6 +13,7 @@ public final class BotFactory {
     private BotFactory() {
     }
 
+    /** создать бота */
     public static Strategy create(String type, long gameSeed, int seat) {
         Random r = new Random(gameSeed * 1_000_003L + seat * 7919L + 1);
         return switch (type) {

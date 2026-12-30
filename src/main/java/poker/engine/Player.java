@@ -5,6 +5,7 @@ import java.util.List;
 
 import poker.cards.Card;
 
+/** игрок за столом */
 public class Player {
 
     private final String name;
@@ -15,6 +16,7 @@ public class Player {
     private int bet;
     private int totalBet;
 
+    /** новый игрок со стеком */
     public Player(String name, int chips) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Пустое имя игрока");
@@ -26,34 +28,42 @@ public class Player {
         this.chips = chips;
     }
 
+    /** имя */
     public String getName() {
         return name;
     }
 
+    /** фишки */
     public int getChips() {
         return chips;
     }
 
+    /** карты на руках */
     public List<Card> getHoleCards() {
         return List.copyOf(holeCards);
     }
 
+    /** сбросил или нет */
     public boolean isFolded() {
         return folded;
     }
 
+    /** ва банк или нет */
     public boolean isAllIn() {
         return !folded && chips == 0 && totalBet > 0;
     }
 
+    /** может ли еще ходить */
     public boolean canAct() {
         return !folded && chips > 0;
     }
 
+    /** ставка на текущей улице */
     public int getBet() {
         return bet;
     }
 
+    /** сколько вложил за всю раздачу */
     public int getTotalBet() {
         return totalBet;
     }

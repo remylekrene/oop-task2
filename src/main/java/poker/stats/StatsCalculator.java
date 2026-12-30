@@ -9,6 +9,7 @@ import poker.engine.HandResult;
 import poker.save.SeatConfig;
 import poker.save.TableConfig;
 
+/** считает статистику по итогам столов */
 public final class StatsCalculator {
 
     private StatsCalculator() {
@@ -17,6 +18,7 @@ public final class StatsCalculator {
     private record PlayerRow(String strategy, long hands, long potsWon, long profit, int bigBlind) {
     }
 
+    /** собрать отчет по всем столам */
     public static TournamentReport report(List<TableRun> runs) {
         List<HandResult> all = runs.stream().flatMap(r -> r.results().stream()).toList();
         double avgPot = all.stream().mapToInt(HandResult::pot).average().orElse(0);
@@ -53,6 +55,7 @@ public final class StatsCalculator {
         return new StrategyStats(strategy, hands, won, share, profit, bb100);
     }
 
+    /** сколько банков выиграл каждый игрок */
     public static Map<String, Long> potsWonByPlayer(List<HandResult> results) {
         return results.stream()
                 .flatMap(r -> r.winnings().keySet().stream())

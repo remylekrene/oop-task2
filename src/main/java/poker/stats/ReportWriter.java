@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
+/** вывод отчета в текст и json */
 public final class ReportWriter {
 
     private static final ObjectMapper MAPPER = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
@@ -18,6 +19,7 @@ public final class ReportWriter {
     private ReportWriter() {
     }
 
+    /** таблица строкой */
     public static String toText(TournamentReport report) {
         StringWriter sw = new StringWriter();
         PrintWriter out = new PrintWriter(sw);
@@ -35,18 +37,21 @@ public final class ReportWriter {
         return sw.toString();
     }
 
+    /** сохранить в json */
     public static void writeJson(TournamentReport report, Path file) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             MAPPER.writeValue(w, report);
         }
     }
 
+    /** загрузить из json */
     public static TournamentReport readJson(Path file) throws IOException {
         try (var r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             return MAPPER.readValue(r, TournamentReport.class);
         }
     }
 
+    /** сохранить таблицу в файл */
     public static void writeText(TournamentReport report, Path file) throws IOException {
         Files.writeString(file, toText(report), StandardCharsets.UTF_8);
     }

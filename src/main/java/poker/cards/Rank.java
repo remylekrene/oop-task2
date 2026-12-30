@@ -1,5 +1,6 @@
 package poker.cards;
 
+/** ранг карты от 2 до туза */
 public enum Rank {
     TWO(2, '2'),
     THREE(3, '3'),
@@ -23,14 +24,17 @@ public enum Rank {
         this.symbol = symbol;
     }
 
+    /** числовое значение от 2 до 14 */
     public int getValue() {
         return value;
     }
 
+    /** символ ранга */
     public char getSymbol() {
         return symbol;
     }
 
+    /** ранг по символу */
     public static Rank fromSymbol(char c) {
         char upper = Character.toUpperCase(c);
         for (Rank r : values()) {

@@ -11,21 +11,25 @@ import java.util.concurrent.Future;
 import poker.engine.PokerGame;
 import poker.save.TableConfig;
 
+/** запуск нескольких столов подряд или в потоках */
 public final class Tournament {
 
     private Tournament() {
     }
 
+    /** прогнать один стол */
     public static TableRun runTable(TableConfig config, int hands) {
         PokerGame game = config.createGame(null);
         game.play(hands);
         return new TableRun(config, game.getResults(), game.stacks(), game.getRebuys());
     }
 
+    /** прогон в один поток */
     public static List<TableRun> runSequential(List<TableConfig> configs, int hands) {
         return configs.stream().map(c -> runTable(c, hands)).toList();
     }
 
+    /** прогон в пуле потоков */
     public static List<TableRun> runParallel(List<TableConfig> configs, int hands, int threads)
             throws InterruptedException {
         ExecutorService pool = Executors.newFixedThreadPool(threads);
@@ -52,6 +56,7 @@ public final class Tournament {
         }
     }
 
+    /** список столов с разными seed */
     public static List<TableConfig> tables(TableConfig base, int count) {
         List<TableConfig> list = new ArrayList<>();
         for (int i = 0; i < count; i++) {

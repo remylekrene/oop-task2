@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import poker.cards.Card;
 import poker.cards.Rank;
 
+/** результат оценки руки комбинация ранги для кикеров и 5 карт */
 public record HandValue(HandCategory category, List<Rank> ranks, List<Card> cards) implements Comparable<HandValue> {
 
     private static final Comparator<List<Rank>> RANKS_LEXICOGRAPHIC = (a, b) -> {
@@ -32,6 +33,7 @@ public record HandValue(HandCategory category, List<Rank> ranks, List<Card> card
         return COMPARATOR.compare(this, other);
     }
 
+    /** текст для вывода */
     public String describe() {
         String r = ranks.stream().map(x -> String.valueOf(x.getSymbol())).collect(Collectors.joining(", "));
         return category.getTitle() + " (" + r + ")";

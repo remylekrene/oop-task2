@@ -5,11 +5,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/** считает главный и побочные банки */
 public final class PotCalculator {
 
     private PotCalculator() {
     }
 
+    /** разложить ставки по банкам, фишки сфолдивших остаются */
     public static List<Pot> calculate(List<Player> players) {
         Map<Player, Integer> left = new HashMap<>();
         for (Player p : players) {
